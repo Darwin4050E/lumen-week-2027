@@ -1,0 +1,44 @@
+---
+import Button from "../Button.astro";
+import FactCard from "../FactCard.astro";
+import FormField from "../FormField.astro";
+import Lumi from "../Lumi.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import StepCard from "../StepCard.astro";
+import { fields, notes, steps } from "../../data/inscripcion";
+---
+
+<Section id="inscripcion">
+  <SectionHeader
+    eyebrow="09 · INSCRIPCIÓN"
+    title="Súmate a la semana de la luz"
+    description="La entrada es gratuita. Regístrate, asiste de martes a jueves y forma tu equipo para el hackathon del sábado."
+  />
+  <div class="flex flex-col gap-lw-6 lg:flex-row lg:items-start">
+    <div class="flex min-w-0 flex-1 flex-col gap-lw-5">
+      <div class="grid grid-cols-1 gap-lw-5 sm:grid-cols-2">
+        {steps.map((step, index) => <StepCard number={index + 1} title={step.title}>{step.text}</StepCard>)}
+      </div>
+      <div class="flex flex-col gap-lw-5 md:flex-row">
+        {notes.map((note) => <FactCard class="flex-1" eyebrow={note.eyebrow}>{note.text}</FactCard>)}
+      </div>
+    </div>
+    <form
+      action="#"
+      method="post"
+      class="flex w-full flex-col gap-lw-4 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5 lg:w-110 lg:shrink-0"
+    >
+      <div class="flex items-center gap-lw-4">
+        <div class="flex min-w-0 flex-1 flex-col gap-lw-1">
+          <p class="text-lw-eyebrow uppercase text-lw-accent">FORMULARIO DE INSCRIPCIÓN</p>
+          <h3 class="text-lw-h3 text-lw-text">Reserva tu lugar</h3>
+        </div>
+        <Lumi pose="inscripciones" size={112} />
+      </div>
+      {fields.map((field) => <FormField {...field} />)}
+      <Button type="submit" class="w-full">Inscribirme</Button>
+      <p class="text-lw-small text-lw-text-3">Fecha de apertura de inscripciones por confirmar.</p>
+    </form>
+  </div>
+</Section>

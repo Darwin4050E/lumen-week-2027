@@ -1,0 +1,37 @@
+---
+import Button from "../Button.astro";
+import LogoTile from "../LogoTile.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import { auspiciantes, foodPartner, officialSponsor } from "../../data/partners";
+---
+
+<Section id="patrocinadores" tone="panel">
+  <SectionHeader
+    eyebrow="08 · PATROCINADORES"
+    title="Quienes hacen posible la semana"
+    description="LUMEN Week cuenta con un sponsor oficial, cuatro auspiciantes y un Food Partner. Los patrocinios adicionales están en gestión."
+  />
+  <div class="grid grid-cols-1 gap-lw-5 md:grid-cols-3">
+    <div class="flex flex-col gap-lw-3">
+      <h3 class="text-lw-eyebrow uppercase text-lw-cyan">SPONSOR OFICIAL</h3>
+      <LogoTile {...officialSponsor} class="h-50!" />
+    </div>
+    <div class="flex flex-col gap-lw-3">
+      <h3 class="text-lw-eyebrow uppercase text-lw-cyan">FOOD PARTNER OFICIAL</h3>
+      <LogoTile {...foodPartner} class="h-50!" />
+    </div>
+    <div class="flex flex-col gap-lw-3">
+      <h3 class="text-lw-eyebrow uppercase text-lw-cyan">PATROCINADORES</h3>
+      <div class="flex h-50 flex-col items-start gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
+        <p class="text-lw-card-title text-lw-text">En gestión</p>
+        <p class="text-lw-small text-lw-text-2">¿Tu organización quiere sumarse? Escríbenos y revisa el plan de auspicios.</p>
+        <Button variant="secondary" href="#contacto">Ser patrocinador</Button>
+      </div>
+    </div>
+  </div>
+  <h3 class="text-lw-eyebrow uppercase text-lw-cyan">AUSPICIANTES</h3>
+  <div class="grid grid-cols-2 gap-lw-5 lg:grid-cols-4">
+    {auspiciantes.map((sponsor) => <LogoTile {...sponsor} />)}
+  </div>
+</Section>

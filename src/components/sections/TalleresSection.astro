@@ -1,0 +1,25 @@
+---
+import Lumi from "../Lumi.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import SessionCard from "../SessionCard.astro";
+import { workshops } from "../../data/talleres";
+---
+
+<Section id="talleres" tone="panel">
+  <SectionHeader
+    eyebrow="04 · TALLERES"
+    title="Practica con tus manos"
+    description="Cada práctica reúne a una cohorte de alrededor de 40 participantes organizada en 8 equipos. Con materiales sencillos, las ideas de la fotónica se vuelven visibles."
+  />
+  <div class="grid grid-cols-1 gap-lw-5 md:grid-cols-2 lg:grid-cols-3">
+    {workshops.map((workshop) => <SessionCard {...workshop} />)}
+    <div class="flex flex-col items-center gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
+      <Lumi pose="cientifico" size={140} />
+      <p class="w-full text-lw-eyebrow uppercase text-lw-accent">SEGURIDAD PRIMERO</p>
+      <p class="w-full text-lw-small text-lw-text-2">
+        Láser Clase 2 con haces siempre a la altura de la mesa, nunca del rostro. Nunca se apunta al Sol sin un filtro solar certificado.
+      </p>
+    </div>
+  </div>
+</Section>

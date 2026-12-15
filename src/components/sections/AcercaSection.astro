@@ -1,0 +1,41 @@
+---
+import pin from "../../assets/svg/icons/icon-pin.svg";
+import trophy from "../../assets/svg/icons/icon-trophy.svg";
+import users from "../../assets/svg/icons/icon-users.svg";
+import FactCard from "../FactCard.astro";
+import FeatureCard from "../FeatureCard.astro";
+import Lumi from "../Lumi.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+---
+
+<Section id="acerca">
+  <div class="flex flex-col items-center gap-lw-7 lg:flex-row">
+    <SectionHeader
+      class="flex-1"
+      eyebrow="02 · ACERCA"
+      title="Una semana para ver la luz en acción"
+      description="LUMEN Week 2027, la Semana de la Fotónica, reúne en Guayaquil a estudiantes de ingeniería de ESPOL, Ecotec, UCSG y otras universidades, y a profesionales del sector. Son cinco días para aprender con las manos y terminar con un hackathon."
+    />
+    <Lumi pose="prisma" size={260} />
+  </div>
+  <div class="grid grid-cols-1 gap-lw-5 md:grid-cols-3">
+    <FeatureCard icon={pin.src} title="Ecotec · 23 al 25 de febrero">
+      Charlas y prácticas por capítulo, con coffee breaks y check-in desde las 9:00.
+    </FeatureCard>
+    <FeatureCard icon={users.src} title="UCSG · viernes 26">
+      Feria de capítulos y clubes aliados, con tres paneles en un escenario dentro de la feria.
+    </FeatureCard>
+    <FeatureCard icon={trophy.src} title="UCSG · sábado 27">
+      Hackathon: equipos mixtos resuelven un reto real definido por Telconet.
+    </FeatureCard>
+  </div>
+  <div class="flex flex-col gap-lw-5 md:flex-row">
+    <FactCard class="flex-1" eyebrow="HORARIO DE CADA JORNADA">
+      Check-in de 9:00 a 10:00, actividades desde las 10:00 y cierre entre las 15:00 y las 15:30. Charlas y paneles de 45 minutos.
+    </FactCard>
+    <FactCard class="flex-1" eyebrow="HITO INSTITUCIONAL">
+      Inauguración oficial de la Rama Estudiantil IEEE Ecotec, el martes 23 en el auditorio de la Universidad Ecotec.
+    </FactCard>
+  </div>
+</Section>

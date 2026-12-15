@@ -1,0 +1,32 @@
+---
+import DayCard from "../DayCard.astro";
+import ScheduleRow from "../ScheduleRow.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import { days, schedule } from "../../data/conferencias";
+---
+
+<Section id="conferencias">
+  <SectionHeader
+    eyebrow="03 · CONFERENCIAS"
+    title="Charlas y paneles para entender la luz"
+    description="Cada charla y panel dura 45 minutos. Hay dos coffee breaks de 30 minutos por jornada, con bocaditos de sal y dulce."
+  />
+  <div class="grid grid-cols-1 gap-x-lw-4 gap-y-lw-5 sm:grid-cols-2 lg:grid-cols-5">
+    {days.map((day) => <DayCard {...day} />)}
+  </div>
+  <div class="flex flex-col gap-lw-6">
+    {
+      schedule.map((group) => (
+        <div class="flex flex-col gap-lw-3">
+          <h3 class="text-lw-eyebrow uppercase text-lw-cyan">{group.label}</h3>
+          <ul class="flex flex-col gap-lw-3">
+            {group.items.map((item) => (
+              <ScheduleRow {...item} />
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

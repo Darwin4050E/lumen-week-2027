@@ -1,0 +1,59 @@
+---
+import check from "../../assets/svg/icons/icon-check.svg";
+import Badge from "../Badge.astro";
+import Button from "../Button.astro";
+import Lumi from "../Lumi.astro";
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import { criteria, hackathonInfo, timeline } from "../../data/hackathon";
+---
+
+<Section id="hackathon" tone="panel">
+  <div class="flex flex-col items-center gap-lw-7 lg:flex-row">
+    <SectionHeader
+      class="flex-1"
+      eyebrow="06 · HACKATHON"
+      title="Un reto real de Telconet en una sola jornada"
+      description="El sábado 27 de febrero, en la UCSG, equipos mixtos resuelven un problema real definido por Telconet, sponsor oficial. El reto se presenta el viernes 26 a las 14:00."
+    />
+    <Lumi pose="reto" size={260} />
+  </div>
+  <div class="flex flex-col gap-lw-6 lg:flex-row lg:items-start">
+    <div class="flex min-w-0 flex-1 flex-col items-start gap-lw-5">
+      <div class="grid w-full grid-cols-1 gap-lw-5 sm:grid-cols-2">
+        {
+          hackathonInfo.map((item) => (
+            <div class="flex flex-col gap-lw-3 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
+              <p class="text-lw-eyebrow uppercase text-lw-accent">{item.eyebrow}</p>
+              <p class="text-lw-small text-lw-text-2">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="text-lw-eyebrow uppercase text-lw-cyan">CRITERIOS DE EVALUACIÓN</p>
+      <div class="flex flex-wrap gap-lw-3">
+        {criteria.map((criterion) => <Badge variant="neutral">{criterion}</Badge>)}
+      </div>
+      <div class="flex w-full flex-col gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
+        <p class="text-lw-eyebrow uppercase text-lw-accent">PREMIOS</p>
+        <p class="text-lw-body text-lw-text">Premio principal de Telconet y premios de auspiciantes y patrocinadores (por definir).</p>
+      </div>
+      <div class="flex w-full items-center gap-lw-3 rounded-lw-md border border-lw-cyan bg-lw-surface px-lw-5 py-lw-4">
+        <img src={check.src} width="24" height="24" alt="" class="shrink-0" />
+        <p class="min-w-0 flex-1 text-lw-body font-medium text-lw-text">Requisito: haber asistido a las jornadas del martes al jueves.</p>
+      </div>
+      <Button variant="secondary" href="#inscripcion" class="px-lw-6">Quiero participar</Button>
+    </div>
+    <div class="flex w-full flex-col gap-lw-3 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5 lg:w-110 lg:shrink-0">
+      <p class="text-lw-eyebrow uppercase text-lw-cyan">SÁBADO 27 · UCSG</p>
+      {
+        timeline.map((row) => (
+          <div class="flex items-start gap-lw-4 leading-[1.6]">
+            <p class="w-14 shrink-0 text-lw-body font-medium text-lw-accent">{row.time}</p>
+            <p class="min-w-0 flex-1 text-lw-small text-lw-text-2">{row.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Section>

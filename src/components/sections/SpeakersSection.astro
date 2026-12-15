@@ -1,0 +1,17 @@
+---
+import Section from "../Section.astro";
+import SectionHeader from "../SectionHeader.astro";
+import SpeakerCard from "../SpeakerCard.astro";
+import { speakers } from "../../data/speakers";
+---
+
+<Section id="speakers">
+  <SectionHeader
+    eyebrow="05 · SPEAKERS"
+    title="Voces que conectan"
+    description="Cuatro ponentes confirmados abren la semana. Los ponentes de las demás charlas y paneles se anunciarán pronto."
+  />
+  <div class="grid grid-cols-1 gap-lw-5 sm:grid-cols-2 lg:grid-cols-4">
+    {speakers.map((speaker) => <SpeakerCard {...speaker} />)}
+  </div>
+</Section>
