@@ -6,7 +6,6 @@ import Badge from "../Badge.astro";
 import Button from "../Button.astro";
 import Lumi from "../Lumi.astro";
 import SealDate from "../SealDate.astro";
-import SiteHeader from "../SiteHeader.astro";
 ---
 
 <header id="inicio" class="relative overflow-hidden bg-lw-bg px-lw-5 pb-lw-9 pt-lw-5">
@@ -14,25 +13,24 @@ import SiteHeader from "../SiteHeader.astro";
     <img src={mesh.src} alt="" class="absolute left-[-8.4%] top-[-0.29%] h-[355.6px] w-[846.7px] max-w-none" />
   </div>
   <div class="relative mx-auto flex max-w-lw flex-col gap-lw-8">
-    <SiteHeader />
     <div class="flex flex-col items-center gap-lw-7 lg:flex-row">
       <div class="flex min-w-0 flex-1 flex-col items-start gap-lw-5">
-        <Badge variant="date">23–27 FEB</Badge>
-        <h1 class="text-lw-hero text-lw-text">La luz conecta, mueve y transforma.</h1>
-        <p class="text-lw-lead text-lw-text-2">
+        <div data-enter style="--enter-index: 0"><Badge variant="date">23–27 FEB</Badge></div>
+        <h1 data-enter style="--enter-index: 1" class="text-lw-hero text-lw-text">La luz conecta, mueve y transforma.</h1>
+        <p data-enter style="--enter-index: 2" class="text-lw-lead text-lw-text-2">
           Semana de la Fotónica en Guayaquil: charlas, talleres, feria de capítulos y hackathon. Del 23 al 27 de febrero de 2027, con entrada gratuita.
         </p>
-        <div class="flex flex-wrap items-center gap-lw-4">
+        <div data-enter style="--enter-index: 3" class="flex flex-wrap items-center gap-lw-4">
           <Button href="#inscripcion">Inscríbete</Button>
           <Button variant="secondary" href="#conferencias">Ver agenda</Button>
         </div>
-        <p class="text-lw-label uppercase text-lw-text-3">ECOTEC 23–25 FEB · UCSG 26–27 FEB · ENTRADA GRATUITA</p>
+        <p data-enter style="--enter-index: 4" class="text-lw-label uppercase text-lw-text-3">ECOTEC 23–25 FEB · UCSG 26–27 FEB · ENTRADA GRATUITA</p>
       </div>
-      <div class="relative size-[min(480px,calc(100vw-48px))] shrink-0 lg:size-[480px]">
-        <Lumi pose="bienvenida" size={480} class="size-full!" />
+      <div data-enter style="--enter-index: 2" class="relative size-[min(480px,calc(100vw-48px))] shrink-0 lg:size-[480px]">
+        <Lumi pose="bienvenida" size={480} class="lw-float size-full!" />
         <img src={frameBracket.src} alt="" class="pointer-events-none absolute left-[-20px] top-[-20px] hidden size-[520px] max-w-none lg:block" />
         <SealDate class="left-0 top-[70%] lg:left-[-64px] lg:top-[340px]" />
-        <img src={sparkle.src} width="64" height="64" alt="" class="absolute left-[420px] top-[-28px] hidden size-16 lg:block" />
+        <img src={sparkle.src} width="64" height="64" alt="" class="lw-twinkle absolute left-[420px] top-[-28px] hidden size-16 lg:block" />
       </div>
     </div>
   </div>

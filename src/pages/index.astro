@@ -10,10 +10,14 @@ import PatrocinadoresSection from "../components/sections/PatrocinadoresSection.
 import SpeakersSection from "../components/sections/SpeakersSection.astro";
 import TalleresSection from "../components/sections/TalleresSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Lumen Week 2027">
+  <header data-site-header class="sticky top-0 z-50 border-b border-transparent bg-lw-bg px-lw-5 pt-lw-5 pb-lw-3">
+    <SiteHeader />
+  </header>
   <HeroSection />
   <main>
     <AcercaSection />

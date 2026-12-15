@@ -22,7 +22,7 @@ const links = [
     {
       links.map((link) => (
         <li>
-          <a href={link.href} class="whitespace-nowrap transition-colors hover:text-lw-cyan-hover">
+          <a href={link.href} data-nav-link class="lw-nav-link whitespace-nowrap hover:text-lw-cyan-hover">
             {link.label}
           </a>
         </li>
@@ -32,4 +32,80 @@ const links = [
   <div class="hidden shrink-0 sm:block">
     <Button variant="secondary" href="#inscripcion">Inscripción</Button>
   </div>
+  <button
+    type="button"
+    data-menu-toggle
+    aria-expanded="false"
+    aria-controls="menu-movil"
+    aria-label="Abrir menú"
+    class="grid size-11 shrink-0 place-items-center rounded-lw-md border border-lw-border text-lw-text transition-colors hover:border-lw-cyan hover:text-lw-cyan-hover xl:hidden"
+  >
+    <span class="relative block h-4 w-5" aria-hidden="true">
+      <span class="absolute inset-x-0 top-0 h-0.5 bg-current"></span>
+      <span class="absolute inset-x-0 top-[7px] h-0.5 bg-current"></span>
+      <span class="absolute inset-x-0 top-[14px] h-0.5 bg-current"></span>
+    </span>
+  </button>
 </nav>
+<div id="menu-movil" data-menu-panel inert class="mx-auto w-full max-w-lw xl:hidden">
+  <div class="min-h-0 overflow-hidden">
+    <ul class="flex flex-col gap-lw-1 border-t border-lw-surface-raised py-lw-3 text-lw-body font-medium text-lw-text-2">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="flex min-h-11 items-center rounded-lw-sm px-lw-2 transition-colors hover:bg-lw-surface hover:text-lw-cyan-hover"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="pb-lw-4 sm:hidden">
+      <Button href="#inscripcion" class="w-full">Inscripción</Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menuPanel = document.querySelector<HTMLElement>("[data-menu-panel]");
+
+  if (menuToggle && menuPanel) {
+    const isMenuOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
+
+    const setMenuOpen = (open: boolean, restoreFocus = false) => {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menuPanel.toggleAttribute("data-open", open);
+      menuPanel.toggleAttribute("inert", !open);
+      if (open) {
+        menuPanel.querySelector<HTMLAnchorElement>("a")?.focus();
+      } else if (restoreFocus) {
+        menuToggle.focus();
+      }
+    };
+
+    menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+    menuPanel.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isMenuOpen()) setMenuOpen(false, true);
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!isMenuOpen()) return;
+      const target = event.target as Node;
+      if (!menuPanel.contains(target) && !menuToggle.contains(target)) setMenuOpen(false);
+    });
+
+    window.matchMedia("(min-width: 80rem)").addEventListener("change", (event) => {
+      if (event.matches) setMenuOpen(false);
+    });
+  }
+</script>
