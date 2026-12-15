@@ -23,7 +23,7 @@ import { criteria, hackathonInfo, timeline } from "../../data/hackathon";
       <div class="grid w-full grid-cols-1 gap-lw-5 sm:grid-cols-2">
         {
           hackathonInfo.map((item) => (
-            <div class="flex flex-col gap-lw-3 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
+            <div class="lw-hover-card flex flex-col gap-lw-3 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
               <p class="text-lw-eyebrow uppercase text-lw-accent">{item.eyebrow}</p>
               <p class="text-lw-small text-lw-text-2">{item.text}</p>
             </div>
@@ -34,11 +34,11 @@ import { criteria, hackathonInfo, timeline } from "../../data/hackathon";
       <div class="flex flex-wrap gap-lw-3">
         {criteria.map((criterion) => <Badge variant="neutral">{criterion}</Badge>)}
       </div>
-      <div class="flex w-full flex-col gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
+      <div class="lw-hover-card flex w-full flex-col gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
         <p class="text-lw-eyebrow uppercase text-lw-accent">PREMIOS</p>
         <p class="text-lw-body text-lw-text">Premio principal de Telconet y premios de auspiciantes y patrocinadores (por definir).</p>
       </div>
-      <div class="flex w-full items-center gap-lw-3 rounded-lw-md border border-lw-cyan bg-lw-surface px-lw-5 py-lw-4">
+      <div class="lw-hover-card flex w-full items-center gap-lw-3 rounded-lw-md border border-lw-cyan bg-lw-surface px-lw-5 py-lw-4">
         <img src={check.src} width="24" height="24" alt="" class="shrink-0" />
         <p class="min-w-0 flex-1 text-lw-body font-medium text-lw-text">Requisito: haber asistido a las jornadas del martes al jueves.</p>
       </div>

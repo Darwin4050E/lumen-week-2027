@@ -16,7 +16,7 @@ const { time, duration, title, location, tag, featured = false } = Astro.props;
 
 <li
   class:list={[
-    "flex flex-col items-start gap-lw-3 rounded-lw-md px-lw-5 py-lw-4 md:flex-row md:items-center md:gap-lw-5",
+    "lw-hover-card flex flex-col items-start gap-lw-3 rounded-lw-md px-lw-5 py-lw-4 md:flex-row md:items-center md:gap-lw-5",
     featured
       ? "border-l-(length:--lw-accent-bar) border-lw-cyan bg-lw-surface-raised"
       : "border border-lw-surface-raised bg-lw-surface",

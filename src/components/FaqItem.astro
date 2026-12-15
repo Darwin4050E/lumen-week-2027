@@ -9,13 +9,13 @@ const { question, open = false } = Astro.props;
 
 <details
   open={open}
-  class="group rounded-lw-lg border border-lw-surface-raised bg-lw-surface px-lw-6 py-lw-5 open:border-lw-cyan open:bg-lw-surface-raised"
+  class="group rounded-lw-lg border border-lw-surface-raised bg-lw-surface px-lw-6 py-lw-5 transition-[background-color,border-color] duration-200 open:border-lw-cyan open:bg-lw-surface-raised"
 >
   <summary class="flex cursor-pointer list-none items-center gap-lw-4 [&::-webkit-details-marker]:hidden">
     <span class="min-w-0 flex-1 text-lw-card-title text-lw-text">{question}</span>
-    <span class="shrink-0 text-lw-h3 text-lw-cyan" aria-hidden="true">
-      <span class="group-open:hidden">+</span>
-      <span class="hidden group-open:inline">−</span>
+    <span class="grid shrink-0 place-items-center text-lw-h3 text-lw-cyan transition-colors group-hover:text-lw-cyan-hover" aria-hidden="true">
+      <span class="col-start-1 row-start-1 transition-[opacity,transform] duration-200 group-open:-rotate-45 group-open:opacity-0">+</span>
+      <span class="col-start-1 row-start-1 rotate-45 opacity-0 transition-[opacity,transform] duration-200 group-open:rotate-0 group-open:opacity-100">−</span>
     </span>
   </summary>
   <p class="mt-lw-3 text-lw-body text-lw-text-2"><slot /></p>

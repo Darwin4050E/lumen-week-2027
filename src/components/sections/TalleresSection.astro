@@ -14,7 +14,7 @@ import { workshops } from "../../data/talleres";
   />
   <div class="grid grid-cols-1 gap-lw-5 md:grid-cols-2 lg:grid-cols-3">
     {workshops.map((workshop) => <SessionCard {...workshop} />)}
-    <div class="flex flex-col items-center gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
+    <div class="lw-hover-card flex flex-col items-center gap-lw-3 rounded-lw-lg border border-lw-border bg-lw-surface-raised p-lw-5">
       <Lumi pose="cientifico" size={140} />
       <p class="w-full text-lw-eyebrow uppercase text-lw-accent">SEGURIDAD PRIMERO</p>
       <p class="w-full text-lw-small text-lw-text-2">

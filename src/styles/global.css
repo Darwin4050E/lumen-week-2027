@@ -174,10 +174,27 @@
   --text-lw-button--font-weight: 600;
 }
 
+/* Movimiento: curvas fuertes de UI y una escala corta de duraciones. */
+:root {
+  --lw-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --lw-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --lw-dur-fast: 120ms;
+  --lw-dur-base: 200ms;
+  --lw-dur-slow: 300ms;
+}
+
 @layer base {
   html {
     background-color: var(--lw-bg);
     color: var(--lw-text);
+    scroll-behavior: smooth;
+  }
+
+  /* Las anclas del menú no quedan pegadas al borde superior. */
+  section[id],
+  header[id],
+  footer[id] {
+    scroll-margin-top: 7rem;
   }
 
   body {
@@ -202,4 +219,275 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Menú principal: subrayado que crece y se queda en la sección visible. */
+.lw-nav-link {
+  position: relative;
+  transition: color var(--lw-dur-base) ease;
+}
+
+.lw-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--lw-space-1) * -1);
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--lw-dur-base) var(--lw-ease-out);
+}
+
+.lw-nav-link[aria-current] {
+  color: var(--lw-cyan);
+}
+
+.lw-nav-link[aria-current]::after,
+.lw-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lw-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes lw-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes lw-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes lw-block-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lw-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada del hero: un solo gesto con relevo corto entre piezas. */
+  [data-enter] {
+    animation: lw-rise 400ms var(--lw-ease-out) both;
+    animation-delay: calc(var(--enter-index, 0) * 50ms);
+  }
+
+  .lw-float {
+    animation: lw-float 6s ease-in-out infinite;
+  }
+
+  .lw-twinkle {
+    animation: lw-twinkle 4s ease-in-out infinite;
+  }
+
+  /* Revelado al hacer scroll: los bloques de cada sección entran en orden.
+     Solo con JS activo (clase .js), así sin JS todo se ve. */
+  .js [data-reveal-group] > * {
+    opacity: 0;
+  }
+
+  .js [data-reveal-group] > :nth-child(2) {
+    --reveal-index: 1;
+  }
+
+  .js [data-reveal-group] > :nth-child(3) {
+    --reveal-index: 2;
+  }
+
+  .js [data-reveal-group] > :nth-child(4) {
+    --reveal-index: 3;
+  }
+
+  .js [data-reveal-group] > :nth-child(5) {
+    --reveal-index: 4;
+  }
+
+  .js [data-reveal-group] > :nth-child(n + 6) {
+    --reveal-index: 5;
+  }
+
+  .js [data-reveal-group][data-visible] > * {
+    animation: lw-block-in 400ms var(--lw-ease-out) both;
+    animation-delay: calc(var(--reveal-index, 0) * 60ms);
+  }
+
+  /* Tarjetas dentro de cada bloque: relevo corto, con tope para no volverse lento. */
+  .js [data-reveal-group] > .grid > * {
+    opacity: 0;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(2) {
+    --stagger-index: 1;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(3) {
+    --stagger-index: 2;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(4) {
+    --stagger-index: 3;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(5) {
+    --stagger-index: 4;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(6) {
+    --stagger-index: 5;
+  }
+
+  .js [data-reveal-group] > .grid > :nth-child(n + 7) {
+    --stagger-index: 5;
+  }
+
+  .js [data-reveal-group][data-visible] > .grid > * {
+    animation: lw-card-in var(--lw-dur-slow) var(--lw-ease-out) both;
+    animation-delay: calc(var(--stagger-index, 0) * 40ms);
+  }
+}
+
+/* Superficies: anillo sutil al pasar el puntero, sin tocar el borde base. */
+.lw-hover-card {
+  position: relative;
+  transition: translate var(--lw-dur-base) var(--lw-ease-out);
+}
+
+.lw-hover-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--lw-border);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lw-dur-base) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lw-hover-card:hover {
+    translate: 0 -2px;
+  }
+
+  .lw-hover-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Menú móvil: despliegue por filas y hamburguesa que muta a X. */
+[data-menu-panel] {
+  display: grid;
+  max-height: calc(100dvh - 6rem);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--lw-dur-base) var(--lw-ease-out),
+    opacity var(--lw-dur-base) var(--lw-ease-out);
+}
+
+[data-menu-panel][data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+[data-menu-panel][data-open] > * {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+[data-menu-toggle] > span > span {
+  transition:
+    transform var(--lw-dur-base) var(--lw-ease-out),
+    opacity var(--lw-dur-base) ease;
+}
+
+[data-menu-toggle][aria-expanded="true"] > span > span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+[data-menu-toggle][aria-expanded="true"] > span > span:nth-child(2) {
+  opacity: 0;
+}
+
+[data-menu-toggle][aria-expanded="true"] > span > span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Header: el borde inferior aparece al dejar el inicio. */
+[data-site-header] {
+  transition: border-color var(--lw-dur-base) ease;
+}
+
+[data-site-header][data-scrolled] {
+  border-bottom-color: var(--lw-surface-raised);
+}
+
+/* Volver arriba: aparece tras dos pantallas. */
+[data-back-to-top] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--lw-dur-base) ease,
+    transform var(--lw-dur-base) var(--lw-ease-out),
+    border-color var(--lw-dur-base) ease,
+    color var(--lw-dur-base) ease;
+}
+
+[data-back-to-top][data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Acordeón del FAQ: altura y opacidad donde el navegador lo soporte. */
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--lw-dur-base) var(--lw-ease-out),
+    content-visibility var(--lw-dur-base) allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
 }
