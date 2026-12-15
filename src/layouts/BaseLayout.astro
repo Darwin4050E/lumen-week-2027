@@ -2,26 +2,175 @@
 import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description?: string;
+    title: string;
+    description?: string;
 }
 
-const { title, description = "Cinco días de charlas, talleres, feria de capítulos y hackathon en ESPOL, UCSG y Ecotec." } = Astro.props;
+const {
+    title,
+    description = "Cinco días de charlas, talleres, feria de capítulos y hackathon en ESPOL, UCSG y Ecotec.",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#080e20" />
-    <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title}</title>
-  </head>
-  <body>
-    <slot />
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#080e20" />
+        <link
+            rel="preload"
+            href="/fonts/poppins-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/poppins-latin-600-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/poppins-latin-800-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <script is:inline>
+            document.documentElement.classList.add("js");
+        </script>
+        <title>{title}</title>
+    </head>
+    <body>
+        <div
+            data-scroll-progress
+            aria-hidden="true"
+            class="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-lw-accent"
+        ></div>
+        <slot />
+        <a
+            href="#inicio"
+            data-back-to-top
+            inert
+            aria-label="Volver arriba"
+            class="fixed right-lw-5 bottom-lw-5 z-40 grid size-11 place-items-center rounded-lw-pill border border-lw-border bg-lw-panel text-lw-text-2 hover:border-lw-cyan hover:text-lw-cyan-hover"
+        >
+            <span aria-hidden="true" class="text-lw-h3 leading-none">
+                ↑
+            </span>
+        </a>
+        <script>
+            // Revelado de secciones: una vez por elemento, al entrar en pantalla.
+            const revealElements = document.querySelectorAll<HTMLElement>(
+                "[data-reveal-group]",
+            );
+            if ("IntersectionObserver" in window) {
+                const revealObserver = new IntersectionObserver(
+                    (entries) => {
+                        for (const entry of entries) {
+                            if (!entry.isIntersecting) continue;
+                            entry.target.setAttribute("data-visible", "");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    },
+                    { rootMargin: "0px 0px -10% 0px" },
+                );
+                revealElements.forEach((element) =>
+                    revealObserver.observe(element),
+                );
+            } else {
+                revealElements.forEach((element) =>
+                    element.setAttribute("data-visible", ""),
+                );
+            }
+
+            // Menú: marca el enlace de la sección que cruza el centro de la pantalla.
+            const navLinks = Array.from(
+                document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+            );
+            const navSections = navLinks
+                .map((link) => document.querySelector<HTMLElement>(link.hash))
+                .filter((section): section is HTMLElement => section !== null);
+            if ("IntersectionObserver" in window && navSections.length > 0) {
+                const navObserver = new IntersectionObserver(
+                    (entries) => {
+                        for (const entry of entries) {
+                            if (!entry.isIntersecting) continue;
+                            for (const link of navLinks)
+                                link.removeAttribute("aria-current");
+                            navLinks
+                                .find(
+                                    (link) =>
+                                        link.hash === `#${entry.target.id}`,
+                                )
+                                ?.setAttribute("aria-current", "location");
+                        }
+                    },
+                    { rootMargin: "-45% 0px -50% 0px" },
+                );
+                navSections.forEach((section) => navObserver.observe(section));
+            }
+
+            // Orientación: progreso de lectura, borde del header y volver arriba.
+            const progressBar = document.querySelector<HTMLElement>(
+                "[data-scroll-progress]",
+            );
+            const backToTop =
+                document.querySelector<HTMLElement>("[data-back-to-top]");
+            const siteHeader =
+                document.querySelector<HTMLElement>("[data-site-header]");
+
+            const updateScrollChrome = () => {
+                const max =
+                    document.documentElement.scrollHeight - window.innerHeight;
+                const y = window.scrollY;
+                if (progressBar)
+                    progressBar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+                siteHeader?.toggleAttribute("data-scrolled", y > 8);
+                const showBackToTop = y > window.innerHeight * 2;
+                if (backToTop) {
+                    backToTop.toggleAttribute("data-visible", showBackToTop);
+                    backToTop.toggleAttribute("inert", !showBackToTop);
+                }
+            };
+
+            window.addEventListener("scroll", updateScrollChrome, {
+                passive: true,
+            });
+            window.addEventListener("resize", updateScrollChrome);
+            updateScrollChrome();
+
+            // Enlaces internos: scroll suave garantizado (el CSS queda como respaldo sin JS).
+            document.addEventListener("click", (event) => {
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                )
+                    return;
+                const link = (event.target as Element).closest('a[href^="#"]');
+                if (!(link instanceof HTMLAnchorElement)) return;
+                const href = link.getAttribute("href");
+                if (!href || href === "#") return;
+                const target = document.querySelector<HTMLElement>(href);
+                if (!target) return;
+                event.preventDefault();
+                const reduceMotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                ).matches;
+                target.scrollIntoView({
+                    behavior: reduceMotion ? "auto" : "smooth",
+                    block: "start",
+                });
+                history.pushState(null, "", href);
+            });
+        </script>
+    </body>
 </html>
