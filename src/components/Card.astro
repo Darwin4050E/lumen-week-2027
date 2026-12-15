@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: "surface" | "panel" | "raised";
+  class?: string | undefined;
+}
+
+const { tone = "surface", class: className } = Astro.props;
+
+const tones = {
+  surface: "border-lw-surface-raised bg-lw-surface",
+  panel: "border-lw-surface-raised bg-lw-panel",
+  raised: "border-lw-border bg-lw-surface-raised",
+};
+---
+
+<div class:list={["flex flex-col gap-lw-3 rounded-lw-lg border p-lw-5", tones[tone], className]}>
+  <slot />
+</div>

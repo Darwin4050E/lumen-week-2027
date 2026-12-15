@@ -1,0 +1,15 @@
+---
+interface Props {
+  when: string;
+  title: string;
+  description: string;
+}
+
+const { when, title, description } = Astro.props;
+---
+
+<article class="flex flex-col gap-lw-3 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
+  <p class="text-lw-eyebrow uppercase text-lw-accent">{when}</p>
+  <h3 class="text-lw-card-title text-lw-text">{title}</h3>
+  <p class="text-lw-small text-lw-text-2">{description}</p>
+</article>

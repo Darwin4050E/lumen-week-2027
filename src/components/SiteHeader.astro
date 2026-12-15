@@ -1,0 +1,35 @@
+---
+import logo from "../assets/brand/logo-lumen-week.png";
+import Button from "./Button.astro";
+
+const links = [
+  { label: "Acerca", href: "#acerca" },
+  { label: "Conferencias", href: "#conferencias" },
+  { label: "Talleres", href: "#talleres" },
+  { label: "Speakers", href: "#speakers" },
+  { label: "Hackathon", href: "#hackathon" },
+  { label: "Clubes", href: "#clubes" },
+  { label: "Patrocinadores", href: "#patrocinadores" },
+  { label: "FAQ", href: "#faq" },
+] as const;
+---
+
+<nav aria-label="Principal" class="mx-auto flex w-full max-w-lw items-center justify-between gap-lw-5">
+  <a href="#inicio" class="shrink-0">
+    <img src={logo.src} width="226" height="48" alt="Lumen Week 2027" class="h-12 w-auto" />
+  </a>
+  <ul class="hidden items-center gap-lw-5 text-lw-body font-medium text-lw-text-2 xl:flex">
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} class="whitespace-nowrap transition-colors hover:text-lw-cyan-hover">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="hidden shrink-0 sm:block">
+    <Button variant="secondary" href="#inscripcion">Inscripción</Button>
+  </div>
+</nav>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  variant?: "tag" | "date" | "neutral";
+}
+
+const { variant = "tag" } = Astro.props;
+
+const variants = {
+  tag: "border border-lw-cyan bg-lw-surface px-lw-3 py-lw-1 text-lw-cyan",
+  date: "bg-lw-accent px-lw-4 py-lw-2 text-lw-on-accent",
+  neutral: "border border-lw-border bg-lw-surface-raised px-lw-3 py-lw-1 text-lw-text-2",
+};
+---
+
+<span class:list={["inline-flex items-center justify-center whitespace-nowrap rounded-lw-pill text-lw-eyebrow uppercase", variants[variant]]}>
+  <slot />
+</span>

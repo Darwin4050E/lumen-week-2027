@@ -1,0 +1,29 @@
+---
+interface Props {
+  variant?: "primary" | "secondary";
+  href?: string | undefined;
+  type?: "button" | "submit" | "reset";
+  class?: string | undefined;
+}
+
+const { variant = "primary", href, type = "button", class: className } = Astro.props;
+
+const base = "inline-flex items-center justify-center gap-lw-2 rounded-lw-pill px-lw-6 py-lw-3 text-lw-button transition-colors";
+const variants = {
+  primary: "bg-lw-accent text-lw-on-accent hover:bg-lw-accent-hover active:bg-lw-accent-pressed",
+  secondary:
+    "border border-lw-border text-lw-text hover:border-lw-cyan hover:text-lw-cyan-hover active:border-lw-border active:bg-lw-surface-raised active:text-lw-text",
+};
+---
+
+{
+  href ? (
+    <a href={href} class:list={[base, variants[variant], className]}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={[base, variants[variant], className]}>
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,31 @@
+---
+import sparkle from "../assets/svg/sparkles/sparkle-amber-m.svg";
+import Badge from "./Badge.astro";
+
+interface Props {
+  initials: string;
+  name: string;
+  role: string;
+  when: string;
+  tag: string;
+  featured?: boolean | undefined;
+}
+
+const { initials, name, role, when, tag, featured = false } = Astro.props;
+---
+
+<article
+  class:list={[
+    "relative flex flex-col items-start gap-lw-3 rounded-lw-lg border bg-lw-surface p-lw-5",
+    featured ? "border-lw-cyan" : "border-lw-surface-raised",
+  ]}
+>
+  <div class="flex size-24 items-center justify-center overflow-clip rounded-lw-pill border-(length:--lw-focus-ring) border-lw-cyan bg-lw-surface-raised">
+    <p class="text-lw-h3 text-lw-cyan">{initials}</p>
+  </div>
+  <h3 class="text-lw-card-title text-lw-text">{name}</h3>
+  <p class="text-lw-small text-lw-text-2">{role}</p>
+  <p class="text-lw-label uppercase text-lw-text-3">{when}</p>
+  <Badge>{tag}</Badge>
+  {featured && <img src={sparkle.src} width="32" height="32" alt="" class="absolute right-6 top-5" />}
+</article>

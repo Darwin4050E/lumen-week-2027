@@ -1,0 +1,16 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+}
+
+const { icon, title } = Astro.props;
+---
+
+<article class="flex flex-col gap-lw-4 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
+  <div class="flex size-12 items-center justify-center rounded-lw-md bg-lw-surface-raised">
+    <img src={icon} width="24" height="24" alt="" />
+  </div>
+  <h3 class="text-lw-card-title text-lw-text">{title}</h3>
+  <p class="text-lw-body text-lw-text-2"><slot /></p>
+</article>

@@ -1,0 +1,18 @@
+---
+import type { Partner } from "../data/partners";
+
+interface Props extends Partner {
+  class?: string | undefined;
+}
+
+const { name, logo, tone, class: className } = Astro.props;
+
+const tones = {
+  light: "bg-lw-white",
+  dark: "border border-lw-border bg-lw-midnight",
+};
+---
+
+<div class:list={["flex h-32 items-stretch overflow-clip rounded-lw-md px-lw-5 py-lw-4", tones[tone], className]}>
+  <img src={logo.src} width={logo.width} height={logo.height} alt={name} loading="lazy" class="size-full object-contain" />
+</div>

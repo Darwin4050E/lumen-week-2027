@@ -1,0 +1,37 @@
+---
+import pin from "../assets/svg/icons/icon-pin.svg";
+import Badge from "./Badge.astro";
+
+interface Props {
+  time: string;
+  duration: string;
+  title: string;
+  location: string;
+  tag: string;
+  featured?: boolean | undefined;
+}
+
+const { time, duration, title, location, tag, featured = false } = Astro.props;
+---
+
+<li
+  class:list={[
+    "flex flex-col items-start gap-lw-3 rounded-lw-md px-lw-5 py-lw-4 md:flex-row md:items-center md:gap-lw-5",
+    featured
+      ? "border-l-(length:--lw-accent-bar) border-lw-cyan bg-lw-surface-raised"
+      : "border border-lw-surface-raised bg-lw-surface",
+  ]}
+>
+  <div class="flex shrink-0 flex-col gap-lw-1 whitespace-nowrap md:w-28">
+    <p class="text-lw-card-title text-lw-text">{time}</p>
+    <p class="text-lw-label uppercase text-lw-text-3">{duration}</p>
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col gap-lw-1">
+    <h4 class="text-lw-card-title text-lw-text">{title}</h4>
+    <div class="flex items-center gap-lw-2">
+      <img src={pin.src} width="16" height="16" alt="" class="shrink-0" />
+      <p class="text-lw-small text-lw-text-2">{location}</p>
+    </div>
+  </div>
+  <Badge>{tag}</Badge>
+</li>

@@ -1,0 +1,32 @@
+---
+import arrow from "../assets/svg/icons/icon-arrow-right.svg";
+import pin from "../assets/svg/icons/icon-pin.svg";
+import Badge from "./Badge.astro";
+
+interface Props {
+  tag: string;
+  when: string;
+  title: string;
+  description: string;
+  location: string;
+}
+
+const { tag, when, title, description, location } = Astro.props;
+---
+
+<article class="flex flex-col gap-lw-4 rounded-lw-lg border border-lw-surface-raised bg-lw-surface p-lw-5">
+  <div class="flex flex-wrap items-center justify-between gap-x-lw-3 gap-y-lw-2">
+    <Badge>{tag}</Badge>
+    <p class="text-lw-label uppercase text-lw-text-3">{when}</p>
+  </div>
+  <h3 class="text-lw-card-title text-lw-text">{title}</h3>
+  <p class="text-lw-small text-lw-text-2">{description}</p>
+  <hr class="h-px border-0 bg-lw-surface-raised" />
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-lw-2">
+      <img src={pin.src} width="16" height="16" alt="" />
+      <p class="text-lw-small text-lw-text-2">{location}</p>
+    </div>
+    <img src={arrow.src} width="20" height="20" alt="" />
+  </div>
+</article>

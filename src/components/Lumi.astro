@@ -1,0 +1,21 @@
+---
+type Pose = "bienvenida" | "prisma" | "cientifico" | "reto" | "alianza" | "inscripciones" | "pensando" | "gracias";
+
+interface Props {
+  pose: Pose;
+  size: number;
+  class?: string | undefined;
+}
+
+const { pose, size, class: className } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>("../assets/lumi/*.{png,webp}", {
+  eager: true,
+  import: "default",
+});
+const image = files[`../assets/lumi/lumi-${pose}.png`] ?? files[`../assets/lumi/lumi-${pose}.webp`];
+---
+
+<div class:list={["relative shrink-0 rounded-lw-lg", className]} style={`width:${size}px;height:${size}px`} aria-hidden="true">
+  {image && <img src={image.src} width={size} height={size} alt="" class="size-full rounded-lw-lg object-contain" />}
+</div>

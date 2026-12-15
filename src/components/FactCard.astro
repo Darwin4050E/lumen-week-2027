@@ -1,0 +1,13 @@
+---
+interface Props {
+  eyebrow: string;
+  class?: string | undefined;
+}
+
+const { eyebrow, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-col gap-lw-2 rounded-lw-lg border border-lw-surface-raised bg-lw-panel p-lw-5", className]}>
+  <p class="text-lw-eyebrow uppercase text-lw-accent">{eyebrow}</p>
+  <p class="text-lw-body text-lw-text-2"><slot /></p>
+</div>

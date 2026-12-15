@@ -1,0 +1,25 @@
+---
+import ring from "../assets/seal/inner-ring.png";
+import sparkle from "../assets/svg/sparkles/sparkle-cyan-s.svg";
+
+interface Props {
+  class?: string | undefined;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "absolute flex size-50 flex-col items-center justify-center gap-lw-1 rounded-lw-pill border-(length:--lw-accent-bar) border-lw-amber bg-lw-panel",
+    className,
+  ]}
+  role="img"
+  aria-label="23 al 27 de febrero de 2027, Guayaquil"
+>
+  <img src={ring.src} width="172" height="172" alt="" class="absolute left-[11px] top-[11px] size-[172px] opacity-60" />
+  <img src={sparkle.src} width="16" height="16" alt="" class="relative" />
+  <p class="relative whitespace-nowrap text-lw-h3 text-lw-text" aria-hidden="true">23—27</p>
+  <p class="relative whitespace-nowrap text-lw-label uppercase text-lw-accent" aria-hidden="true">FEB · 2027</p>
+  <p class="relative whitespace-nowrap text-lw-label uppercase text-lw-text-3" aria-hidden="true">GUAYAQUIL</p>
+</div>

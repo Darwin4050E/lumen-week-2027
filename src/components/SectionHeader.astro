@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string | undefined;
+  align?: "left" | "center";
+  class?: string | undefined;
+}
+
+const { eyebrow, title, description, align = "left", class: className } = Astro.props;
+---
+
+<header class:list={["flex flex-col gap-lw-3", align === "center" ? "items-center text-center" : "items-start", className]}>
+  <p class="text-lw-eyebrow uppercase text-lw-accent">{eyebrow}</p>
+  <h2 class="text-lw-h2 text-lw-text">{title}</h2>
+  {description && <p class="text-lw-lead text-lw-text-2">{description}</p>}
+</header>

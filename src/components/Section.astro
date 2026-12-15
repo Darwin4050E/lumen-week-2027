@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string | undefined;
+  tone?: "bg" | "panel";
+  class?: string | undefined;
+}
+
+const { id, tone = "bg", class: className } = Astro.props;
+
+const tones = {
+  bg: "bg-lw-bg",
+  panel: "bg-lw-panel",
+};
+---
+
+<section id={id} class:list={[tones[tone], "px-lw-5 py-lw-8", className]}>
+  <div class="mx-auto flex max-w-lw flex-col gap-lw-7">
+    <slot />
+  </div>
+</section>

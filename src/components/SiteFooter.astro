@@ -1,0 +1,51 @@
+---
+import logo from "../assets/brand/logo-lumen-week.png";
+import Lumi from "./Lumi.astro";
+
+const columns = [
+  {
+    title: "SEDES",
+    lines: ["Universidad Ecotec · 23 al 25 de febrero", "Universidad Católica de Santiago de Guayaquil · 26 y 27 de febrero", "Guayaquil, Ecuador"],
+  },
+  {
+    title: "ORGANIZAN",
+    lines: [
+      "Capítulo Estudiantil IEEE Photonics Society ESPOL",
+      "Rama Estudiantil IEEE UCSG",
+      "Universidad Ecotec · Rama Estudiantil IEEE Ecotec",
+    ],
+  },
+] as const;
+---
+
+<footer id="contacto" class="bg-lw-midnight px-lw-5 py-lw-8">
+  <div class="mx-auto flex max-w-lw flex-col gap-lw-7">
+    <div class="grid grid-cols-1 gap-lw-7 md:grid-cols-2 lg:grid-cols-[1fr_240px_240px_240px]">
+      <div class="flex flex-col items-start gap-lw-4">
+        <img src={logo.src} width="226" height="48" alt="Lumen Week 2027" class="h-12 w-auto" />
+        <p class="text-lw-small text-lw-text-2">Semana de la Fotónica · La luz conecta, mueve y transforma.</p>
+        <Lumi pose="gracias" size={132} />
+      </div>
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-lw-3">
+            <h2 class="text-lw-eyebrow uppercase text-lw-accent">{column.title}</h2>
+            {column.lines.map((line) => <p class="text-lw-small text-lw-text-2">{line}</p>)}
+          </div>
+        ))
+      }
+      <div class="flex flex-col gap-lw-3">
+        <h2 class="text-lw-eyebrow uppercase text-lw-accent">CONTACTO</h2>
+        <p class="text-lw-small text-lw-text-2">Arelys Abigail Sibri Pozo</p>
+        <p class="text-lw-small text-lw-text-2">Presidenta, Capítulo Estudiantil IEEE Photonics Society ESPOL</p>
+        <a href="mailto:aresibri@espol.edu.ec" class="text-lw-small text-lw-text-2 underline-offset-4 hover:text-lw-cyan-hover hover:underline">
+          aresibri@espol.edu.ec
+        </a>
+      </div>
+    </div>
+    <div class="flex flex-col gap-lw-5">
+      <hr class="h-px border-0 bg-lw-surface-raised" />
+      <p class="text-lw-small text-lw-text-3">© 2027 LUMEN Week · Capítulo IEEE Photonics ESPOL, Rama IEEE Ecotec y Rama IEEE UCSG.</p>
+    </div>
+  </div>
+</footer>
