@@ -16,6 +16,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Artefactos de herramientas locales
+graphify-out/
+.playwright-mcp/
+
 # Archivos del sistema
 .DS_Store
 Thumbs.db
@@ -26,3 +30,8 @@ Thumbs.db
 
 # Claude Code (configuración local)
 .claude/settings.local.json
+
+# Instalaciones locales (pnpm y skills)
+.agents/
+pnpm-lock.yaml
+skills-lock.json
