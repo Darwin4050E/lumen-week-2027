@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Poppins · latin-ext */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/poppins-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/poppins-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/poppins-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/poppins-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/poppins-latin-ext-800-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* Poppins · latin */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/poppins-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/poppins-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/poppins-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/poppins-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/poppins-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/*
+ * Capa 1 · Variables de Figma (nombres idénticos a los del archivo).
+ * Colecciones: Colors, Spacing, Radius, Typography (modo Desktop = tope del clamp).
+ */
+:root {
+  /* Colors · paleta oficial */
+  --lw-midnight: #080e20;
+  --lw-amber: #ffb800;
+  --lw-cyan: #38bdf8;
+  --lw-white: #ffffff;
+
+  /* Colors · roles de interfaz (oscuro) */
+  --lw-bg: #080e20;
+  --lw-panel: #0b1328;
+  --lw-surface: #0f1835;
+  --lw-surface-raised: #1a2747;
+  --lw-text: #ffffff;
+  --lw-text-2: #b8c6e3;
+  --lw-text-3: #909bb9;
+  --lw-accent: #ffb800;
+  --lw-accent-hover: #ffca49;
+  --lw-accent-pressed: #e7a100;
+  --lw-cyan-hover: #5ccdff;
+  --lw-border: #6b799f;
+  --lw-on-accent: #080e20;
+
+  /* Colors · variante clara */
+  --lw-paper: #f6f7fc;
+  --lw-ink: #080e20;
+  --lw-ink-2: #3d4760;
+
+  /* Spacing · base 4 px */
+  --lw-space-1: 0.25rem;
+  --lw-space-2: 0.5rem;
+  --lw-space-3: 0.75rem;
+  --lw-space-4: 1rem;
+  --lw-space-5: 1.5rem;
+  --lw-space-6: 2rem;
+  --lw-space-7: 3rem;
+  --lw-space-8: 4rem;
+  --lw-space-9: 6rem;
+
+  /* Strokes */
+  --lw-border-width: 1px;
+  --lw-accent-bar: 3px;
+  --lw-focus-ring: 2px;
+
+  /* Radius */
+  --lw-radius-sm: 0.5rem;
+  --lw-radius-md: 0.875rem;
+  --lw-radius-lg: 1rem;
+  --lw-radius-pill: 9999px;
+
+  /* Typography */
+  --lw-font: "Poppins", system-ui, sans-serif;
+  --lw-fs-hero: clamp(2.5rem, 1.4rem + 5.2vw, 5.5rem);
+  --lw-fs-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --lw-fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --lw-fs-lead: 1.125rem;
+  --lw-fs-body: 1rem;
+  --lw-fs-small: 0.875rem;
+  --lw-fs-eyebrow: 0.75rem;
+}
+
+/* Capa 2 · Utilidades de Tailwind v4 enlazadas a las variables de Figma. */
+@theme inline {
+  /* Solo la paleta de marca: sin escalas de color por defecto */
+  --color-*: initial;
+  --color-lw-midnight: var(--lw-midnight);
+  --color-lw-amber: var(--lw-amber);
+  --color-lw-cyan: var(--lw-cyan);
+  --color-lw-white: var(--lw-white);
+  --color-lw-bg: var(--lw-bg);
+  --color-lw-panel: var(--lw-panel);
+  --color-lw-surface: var(--lw-surface);
+  --color-lw-surface-raised: var(--lw-surface-raised);
+  --color-lw-text: var(--lw-text);
+  --color-lw-text-2: var(--lw-text-2);
+  --color-lw-text-3: var(--lw-text-3);
+  --color-lw-accent: var(--lw-accent);
+  --color-lw-accent-hover: var(--lw-accent-hover);
+  --color-lw-accent-pressed: var(--lw-accent-pressed);
+  --color-lw-cyan-hover: var(--lw-cyan-hover);
+  --color-lw-border: var(--lw-border);
+  --color-lw-on-accent: var(--lw-on-accent);
+  --color-lw-paper: var(--lw-paper);
+  --color-lw-ink: var(--lw-ink);
+  --color-lw-ink-2: var(--lw-ink-2);
+
+  /* Espaciado: p-lw-3, gap-lw-6, mt-lw-9 … */
+  --spacing-lw-1: var(--lw-space-1);
+  --spacing-lw-2: var(--lw-space-2);
+  --spacing-lw-3: var(--lw-space-3);
+  --spacing-lw-4: var(--lw-space-4);
+  --spacing-lw-5: var(--lw-space-5);
+  --spacing-lw-6: var(--lw-space-6);
+  --spacing-lw-7: var(--lw-space-7);
+  --spacing-lw-8: var(--lw-space-8);
+  --spacing-lw-9: var(--lw-space-9);
+
+  /* Radios: rounded-lw-sm, rounded-lw-md, rounded-lw-lg, rounded-lw-pill */
+  --radius-*: initial;
+  --radius-lw-sm: var(--lw-radius-sm);
+  --radius-lw-md: var(--lw-radius-md);
+  --radius-lw-lg: var(--lw-radius-lg);
+  --radius-lw-pill: var(--lw-radius-pill);
+
+  /* Contenedor de página de 1200 px: max-w-lw */
+  --container-lw: 75rem;
+
+  /* Una sola familia */
+  --font-sans: var(--lw-font);
+
+  /* Estilos de texto de Figma (tamaño + interlineado + tracking + peso) */
+  --text-lw-hero: var(--lw-fs-hero);
+  --text-lw-hero--line-height: 1.08;
+  --text-lw-hero--letter-spacing: -0.02em;
+  --text-lw-hero--font-weight: 800;
+
+  --text-lw-h2: var(--lw-fs-h2);
+  --text-lw-h2--line-height: 1.08;
+  --text-lw-h2--letter-spacing: -0.02em;
+  --text-lw-h2--font-weight: 800;
+
+  --text-lw-h3: var(--lw-fs-h3);
+  --text-lw-h3--line-height: 1.08;
+  --text-lw-h3--letter-spacing: -0.02em;
+  --text-lw-h3--font-weight: 700;
+
+  --text-lw-card-title: var(--lw-fs-lead);
+  --text-lw-card-title--line-height: 1.3;
+  --text-lw-card-title--font-weight: 600;
+
+  --text-lw-lead: var(--lw-fs-lead);
+  --text-lw-lead--line-height: 1.6;
+  --text-lw-lead--font-weight: 400;
+
+  --text-lw-body: var(--lw-fs-body);
+  --text-lw-body--line-height: 1.6;
+  --text-lw-body--font-weight: 400;
+
+  --text-lw-small: var(--lw-fs-small);
+  --text-lw-small--line-height: 1.6;
+  --text-lw-small--font-weight: 400;
+
+  --text-lw-eyebrow: var(--lw-fs-eyebrow);
+  --text-lw-eyebrow--line-height: 1.4;
+  --text-lw-eyebrow--letter-spacing: 0.14em;
+  --text-lw-eyebrow--font-weight: 700;
+
+  --text-lw-label: var(--lw-fs-eyebrow);
+  --text-lw-label--line-height: 1.4;
+  --text-lw-label--letter-spacing: 0.14em;
+  --text-lw-label--font-weight: 600;
+
+  --text-lw-button: var(--lw-fs-body);
+  --text-lw-button--line-height: 1.5;
+  --text-lw-button--font-weight: 600;
+}
+
+@layer base {
+  html {
+    background-color: var(--lw-bg);
+    color: var(--lw-text);
+  }
+
+  body {
+    font-size: var(--lw-fs-body);
+    line-height: 1.6;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  :focus-visible {
+    outline: var(--lw-focus-ring) solid var(--lw-cyan);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
