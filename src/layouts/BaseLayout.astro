@@ -89,30 +89,30 @@ const {
             }
 
             // Menú: marca el enlace de la sección que cruza el centro de la pantalla.
+            // Se observan todas las secciones, también las que no están en el menú
+            // (inicio, inscripción, contacto), para que al llegar a ellas no quede
+            // marcado el enlace anterior.
             const navLinks = Array.from(
                 document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
             );
-            const navSections = navLinks
-                .map((link) => document.querySelector<HTMLElement>(link.hash))
-                .filter((section): section is HTMLElement => section !== null);
-            if ("IntersectionObserver" in window && navSections.length > 0) {
+            const pageSections = document.querySelectorAll<HTMLElement>(
+                "#inicio, main section[id], #contacto",
+            );
+            if ("IntersectionObserver" in window && navLinks.length > 0) {
                 const navObserver = new IntersectionObserver(
                     (entries) => {
                         for (const entry of entries) {
                             if (!entry.isIntersecting) continue;
-                            for (const link of navLinks)
-                                link.removeAttribute("aria-current");
-                            navLinks
-                                .find(
-                                    (link) =>
-                                        link.hash === `#${entry.target.id}`,
-                                )
-                                ?.setAttribute("aria-current", "location");
+                            for (const link of navLinks) {
+                                if (link.hash === `#${entry.target.id}`)
+                                    link.setAttribute("aria-current", "location");
+                                else link.removeAttribute("aria-current");
+                            }
                         }
                     },
                     { rootMargin: "-45% 0px -50% 0px" },
                 );
-                navSections.forEach((section) => navObserver.observe(section));
+                pageSections.forEach((section) => navObserver.observe(section));
             }
 
             // Orientación: progreso de lectura, borde del header y volver arriba.
