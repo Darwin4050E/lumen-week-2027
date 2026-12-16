@@ -366,30 +366,30 @@
   }
 }
 
-/* Superficies: anillo sutil al pasar el puntero, sin tocar el borde base. */
+/*
+ * Superficies informativas: el borde se aclara al pasar el puntero. No se
+ * elevan, porque no son enlaces. El outline con offset negativo cae justo
+ * sobre el borde real (o sobre el canto, si la tarjeta no tiene borde).
+ */
 .lw-hover-card {
-  position: relative;
-  transition: translate var(--lw-dur-base) var(--lw-ease-out);
+  --lw-hover-ring: var(--lw-border);
+  outline: var(--lw-border-width) solid transparent;
+  outline-offset: calc(var(--lw-border-width) * -1);
+  transition: outline-color var(--lw-dur-base) ease;
 }
 
-.lw-hover-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--lw-border);
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--lw-dur-base) ease;
+/* Un paso más claro que el borde de base, para que el cambio se note. */
+.lw-hover-card.border-lw-border {
+  --lw-hover-ring: var(--lw-text-3);
+}
+
+.lw-hover-card.border-lw-cyan {
+  --lw-hover-ring: var(--lw-cyan-hover);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .lw-hover-card:hover {
-    translate: 0 -2px;
-  }
-
-  .lw-hover-card:hover::after {
-    opacity: 1;
+    outline-color: var(--lw-hover-ring);
   }
 }
 
