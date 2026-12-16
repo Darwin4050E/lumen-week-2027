@@ -14,8 +14,8 @@ const { question, open = false } = Astro.props;
   <summary class="flex cursor-pointer list-none items-center gap-lw-4 [&::-webkit-details-marker]:hidden">
     <span class="min-w-0 flex-1 text-lw-card-title text-lw-text">{question}</span>
     <span class="grid shrink-0 place-items-center text-lw-h3 text-lw-cyan transition-colors group-hover:text-lw-cyan-hover" aria-hidden="true">
-      <span class="col-start-1 row-start-1 transition-[opacity,transform] duration-200 group-open:-rotate-45 group-open:opacity-0">+</span>
-      <span class="col-start-1 row-start-1 rotate-45 opacity-0 transition-[opacity,transform] duration-200 group-open:rotate-0 group-open:opacity-100">−</span>
+      <span class="col-start-1 row-start-1 transition-[opacity,rotate] duration-200 group-open:-rotate-45 group-open:opacity-0">+</span>
+      <span class="col-start-1 row-start-1 rotate-45 opacity-0 transition-[opacity,rotate] duration-200 group-open:rotate-0 group-open:opacity-100">−</span>
     </span>
   </summary>
   <p class="mt-lw-3 text-lw-body text-lw-text-2"><slot /></p>
