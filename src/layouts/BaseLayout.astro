@@ -64,28 +64,63 @@ const {
             </span>
         </a>
         <script>
-            // Revelado de secciones: una vez por elemento, al entrar en pantalla.
-            const revealElements = document.querySelectorAll<HTMLElement>(
-                "[data-reveal-group]",
+            // Revelado: cada pieza entra una vez, cuando llega a la pantalla. Las
+            // que llegan juntas se escalonan en el orden del documento. El
+            // selector es el mismo de global.css (contenedores y sus piezas).
+            const revealContainers =
+                ":is([data-reveal-group], [data-reveal-items], :is([data-reveal-group], [data-reveal-items]) > .grid)";
+            const revealUnits = document.querySelectorAll<HTMLElement>(
+                `${revealContainers} > :not(.grid, [data-reveal-items])`,
             );
+            const MAX_REVEAL_ORDER = 6;
+            const reveal = (element: HTMLElement, order: number) => {
+                element.style.setProperty(
+                    "--reveal-order",
+                    String(Math.min(order, MAX_REVEAL_ORDER)),
+                );
+                element.setAttribute("data-visible", "");
+            };
+            const byDocumentOrder = (a: Element, b: Element) =>
+                a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+                    ? -1
+                    : 1;
+
             if ("IntersectionObserver" in window) {
                 const revealObserver = new IntersectionObserver(
                     (entries) => {
+                        const entering: HTMLElement[] = [];
                         for (const entry of entries) {
-                            if (!entry.isIntersecting) continue;
-                            entry.target.setAttribute("data-visible", "");
-                            revealObserver.unobserve(entry.target);
+                            const element = entry.target as HTMLElement;
+                            if (entry.isIntersecting) {
+                                entering.push(element);
+                            } else if (
+                                entry.rootBounds &&
+                                entry.boundingClientRect.bottom <=
+                                    entry.rootBounds.top
+                            ) {
+                                // Ya quedó arriba (recarga a mitad de página o
+                                // salto a un ancla): se muestra sin relevo.
+                                reveal(element, 0);
+                                revealObserver.unobserve(element);
+                            }
+                        }
+                        // El relevo se cuenta por sección: lo que asoma de la
+                        // sección anterior no retrasa a la siguiente.
+                        const turnBySection = new Map<Element | null, number>();
+                        for (const element of entering.sort(byDocumentOrder)) {
+                            const section = element.closest("[data-reveal-group]");
+                            const turn = turnBySection.get(section) ?? 0;
+                            turnBySection.set(section, turn + 1);
+                            reveal(element, turn);
+                            revealObserver.unobserve(element);
                         }
                     },
                     { rootMargin: "0px 0px -10% 0px" },
                 );
-                revealElements.forEach((element) =>
-                    revealObserver.observe(element),
-                );
+                revealUnits.forEach((element) => revealObserver.observe(element));
+
             } else {
-                revealElements.forEach((element) =>
-                    element.setAttribute("data-visible", ""),
-                );
+                revealUnits.forEach((element) => reveal(element, 0));
             }
 
             // Menú: marca el enlace de la sección que cruza el centro de la pantalla.

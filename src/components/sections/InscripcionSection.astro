@@ -15,12 +15,12 @@ import { fields, notes, steps } from "../../data/inscripcion";
     title="Súmate a la semana de la luz"
     description="La entrada es gratuita. Regístrate, asiste de martes a jueves y forma tu equipo para el hackathon del sábado."
   />
-  <div class="flex flex-col gap-lw-6 lg:flex-row lg:items-start">
-    <div class="flex min-w-0 flex-1 flex-col gap-lw-5">
+  <div data-reveal-items class="flex flex-col gap-lw-6 lg:flex-row lg:items-start">
+    <div data-reveal-items class="flex min-w-0 flex-1 flex-col gap-lw-5">
       <div class="grid grid-cols-1 gap-lw-5 sm:grid-cols-2">
         {steps.map((step, index) => <StepCard number={index + 1} title={step.title}>{step.text}</StepCard>)}
       </div>
-      <div class="flex flex-col gap-lw-5 md:flex-row">
+      <div data-reveal-items class="flex flex-col gap-lw-5 md:flex-row">
         {notes.map((note) => <FactCard class="flex-1" eyebrow={note.eyebrow}>{note.text}</FactCard>)}
       </div>
     </div>

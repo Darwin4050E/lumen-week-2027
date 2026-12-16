@@ -318,69 +318,44 @@
     animation: lw-twinkle 4s ease-in-out infinite;
   }
 
-  /* Revelado al hacer scroll: los bloques de cada sección entran en orden.
-     Solo con JS activo (clase .js), así sin JS todo se ve. */
-  .js [data-reveal-group] > * {
+  /*
+   * Revelado al hacer scroll. Cada pieza entra cuando llega a la pantalla, y
+   * las que llegan juntas se escalonan (--reveal-order lo pone BaseLayout).
+   *
+   * Contenedores: [data-reveal-group] (cada Section), cualquier
+   * [data-reveal-items] y los .grid que cuelgan de ellos. Sus hijos son las
+   * piezas, salvo los que a su vez son contenedores. BaseLayout usa este mismo
+   * selector: si cambia aquí, cambia allí.
+   *
+   * Solo con JS activo (clase .js), así sin JS todo se ve. :where() deja la
+   * especificidad baja para que las variantes de abajo puedan ajustarla.
+   */
+  .js
+    :where(
+      [data-reveal-group],
+      [data-reveal-items],
+      :is([data-reveal-group], [data-reveal-items]) > .grid
+    )
+    > :where(:not(.grid, [data-reveal-items])) {
     opacity: 0;
   }
 
-  .js [data-reveal-group] > :nth-child(2) {
-    --reveal-index: 1;
-  }
-
-  .js [data-reveal-group] > :nth-child(3) {
-    --reveal-index: 2;
-  }
-
-  .js [data-reveal-group] > :nth-child(4) {
-    --reveal-index: 3;
-  }
-
-  .js [data-reveal-group] > :nth-child(5) {
-    --reveal-index: 4;
-  }
-
-  .js [data-reveal-group] > :nth-child(n + 6) {
-    --reveal-index: 5;
-  }
-
-  .js [data-reveal-group][data-visible] > * {
-    animation: lw-block-in 400ms var(--lw-ease-out) both;
-    animation-delay: calc(var(--reveal-index, 0) * 60ms);
-  }
-
-  /* Tarjetas dentro de cada bloque: relevo corto, con tope para no volverse lento. */
-  .js [data-reveal-group] > .grid > * {
-    opacity: 0;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(2) {
-    --stagger-index: 1;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(3) {
-    --stagger-index: 2;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(4) {
-    --stagger-index: 3;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(5) {
-    --stagger-index: 4;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(6) {
-    --stagger-index: 5;
-  }
-
-  .js [data-reveal-group] > .grid > :nth-child(n + 7) {
-    --stagger-index: 5;
-  }
-
-  .js [data-reveal-group][data-visible] > .grid > * {
+  /* Tarjetas y filas: gesto corto. */
+  .js
+    :where(
+      [data-reveal-group],
+      [data-reveal-items],
+      :is([data-reveal-group], [data-reveal-items]) > .grid
+    )
+    > :where(:not(.grid, [data-reveal-items]))[data-visible] {
     animation: lw-card-in var(--lw-dur-slow) var(--lw-ease-out) both;
-    animation-delay: calc(var(--stagger-index, 0) * 40ms);
+    animation-delay: calc(var(--reveal-order, 0) * 50ms);
+  }
+
+  /* Bloques sueltos de la sección (encabezados, filas de contenido): algo más amplio. */
+  .js [data-reveal-group] > [data-visible] {
+    animation-name: lw-block-in;
+    animation-duration: 400ms;
   }
 }
 
