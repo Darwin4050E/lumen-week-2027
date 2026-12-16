@@ -144,33 +144,9 @@ const {
             window.addEventListener("resize", updateScrollChrome);
             updateScrollChrome();
 
-            // Enlaces internos: scroll suave garantizado (el CSS queda como respaldo sin JS).
-            document.addEventListener("click", (event) => {
-                if (
-                    event.defaultPrevented ||
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                )
-                    return;
-                const link = (event.target as Element).closest('a[href^="#"]');
-                if (!(link instanceof HTMLAnchorElement)) return;
-                const href = link.getAttribute("href");
-                if (!href || href === "#") return;
-                const target = document.querySelector<HTMLElement>(href);
-                if (!target) return;
-                event.preventDefault();
-                const reduceMotion = window.matchMedia(
-                    "(prefers-reduced-motion: reduce)",
-                ).matches;
-                target.scrollIntoView({
-                    behavior: reduceMotion ? "auto" : "smooth",
-                    block: "start",
-                });
-                history.pushState(null, "", href);
-            });
+            // Los enlaces internos usan la navegación nativa: el scroll suave y su
+            // desactivación con movimiento reducido viven en global.css, y así el
+            // foco del teclado pasa a la sección de destino.
         </script>
     </body>
 </html>
