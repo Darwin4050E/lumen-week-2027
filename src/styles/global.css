@@ -457,7 +457,7 @@
   transform: none;
 }
 
-/* Acordeón del FAQ: altura y opacidad donde el navegador lo soporte. */
+/* Acordeón del FAQ: la altura se anima donde el navegador lo soporte. */
 details {
   interpolate-size: allow-keywords;
 }
