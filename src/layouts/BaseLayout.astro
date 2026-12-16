@@ -119,6 +119,17 @@ const {
                 );
                 revealUnits.forEach((element) => revealObserver.observe(element));
 
+                // Animaciones en bucle: se pausan cuando salen de la pantalla.
+                const loopObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries)
+                        entry.target.toggleAttribute(
+                            "data-offscreen",
+                            !entry.isIntersecting,
+                        );
+                });
+                document
+                    .querySelectorAll(".lw-float, .lw-twinkle")
+                    .forEach((element) => loopObserver.observe(element));
             } else {
                 revealUnits.forEach((element) => reveal(element, 0));
             }

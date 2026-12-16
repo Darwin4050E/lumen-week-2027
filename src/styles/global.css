@@ -319,6 +319,12 @@
     animation: lw-twinkle 4s ease-in-out infinite;
   }
 
+  /* Fuera de pantalla no gastan cuadros (lo marca BaseLayout). */
+  .lw-float[data-offscreen],
+  .lw-twinkle[data-offscreen] {
+    animation-play-state: paused;
+  }
+
   /*
    * Revelado al hacer scroll. Cada pieza entra cuando llega a la pantalla, y
    * las que llegan juntas se escalonan (--reveal-order lo pone BaseLayout).
